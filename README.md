@@ -8,29 +8,28 @@ Bumble bees play a large role in the world's ecological processes: they pollinat
 
 ## Repository structure
 
-```
-bumblebee_heat/
-├── README.md                        this file
-├── get_data.ipynb                   run first: downloads the GBIF bee data into data/raw/
-├── bumblebee_heat_analysis.ipynb    the analysis notebook (literate style: prose + code)
-├── bumblebee_heat_analysis.html     rendered notebook with all outputs (read this to skip running)
-├── requirements.txt                 Python package versions used
-└── data/
-    ├── raw/                         GBIF download goes here (not bundled)
-    ├── daymet_cache/                Daymet API responses, one JSON per square (rebuilt in notebook)
-    ├── basemap/us_canada_states_provinces.geojson   Natural Earth 1:50m state/province outlines
-    └── derived/                     tables written by the notebook (see notebook Appendix)
-```
+- README.md - this markdown file which provides the meta-documentation for the project.
+- bumblebee_heat_analysis.ipynb - analysis notebook that tests whether each species' share of sightings changed more in the 1º squares that warmed more between 2014-2019 and 2020-2024. It reads the raw GBIF data (from get_data.ipynb), cleans it, and downloads the Daymet temperatures itself.
+- get_data.ipynb - downloads the raw Bumble Bee Watch records from GBIF into data/raw/. Run this first.
+- Rendered.html - html file of the analysis notebook with the outputs already generated in a readable, executed fashion.
+- bees_clean_with_climate.csv - A csv file containing the combined dataset of bumble bee obersations and temperature data used for all analysis in this project.
+- requirements.txt - the Python packages and versions needed to run the notebooks.
+- data/basemap/us_canada_states_provinces.geojson - US state and Canadian province outlines used for the map figure (Natural Earth, public domain).
+- data/raw/ and data/daymet_cache/ - not included in the repository because of their size; they are created when get_data.ipynb and bumblebee_heat_analysis.ipynb are run.
 
 ## How to run
 
 **1. Environment**
+We coded in Jupyter Notebook viles using Python version 3.14.2. We  installed and imported the packages pandas, numpy, and altair, which would be used for analysis and visualizations. All packages and versions (including scipy, matplotlib, geopandas, shapely and requests, used by bumblebee_heat_analysis.ipynb) are listed in requirements.txt. To install them, run from the repository folder:
 
 ```bash
 python3 -m venv env
 source env/bin/activate
 pip install -r requirements.txt
 ```
+
+*Data Aquisition Steps:*
+The raw data for our project was not bundled. We accessed the Bumble Bee Watch dataset [https://www.bumblebeewatch.org/] through GBIF. The raw dataset was downloaded and cleaned by removing likely duplicates of species, date, longitude and latitude, as well as only including observations with coordinates and a date. We removed repeat records of the same species at the same coordinates on the same day (48% of records), treating them as repeated photos of one sighting. The Bumble Bee Watch dataset did include a ‘number of individuals’ field, but it is 1 for 98% of records, so we use a binary presence indicator (was the species recorded) rather than counts. We divided North America into 1º latitude x longitude grid squares (around 110 x 80 km) and assign each observation to the square it falls in. For each square, we request daily Daymet (NASA) weather data [accessed https://www.earthdata.nasa.gov/data/projects/daymet] for 2010-2024 at the median location of its observations (since the Daymet data is more granular than 1º squares). From this, we calculate each square’s average June-August (summer) daily high for every year, and its long-term average across all years. Each bee observation is then joined to its square’s climate for that year and on average.
 
 **2. Bee data** (not bundled because of size). Run `get_data.ipynb` once. It downloads the archived GBIF download we used, GBIF.org (8 October 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.cfdcjc (a 9 MB zip), and saves it as `data/raw/bumblebeewatch_gbif.csv`. It then checks that the file is tab-separated with 128,364 records and 50 columns.
 
@@ -48,10 +47,14 @@ jupyter nbconvert --to html bumblebee_heat_analysis.ipynb      # refresh the ren
 ```
 
 ## Contribution Statement:
+We all worked collaboratively on all four deliverables of the project, though the work was overall divided as explained below.
 
 Sara Salinas:
-Jessica Strickland:
+
+Jessica Strickland: original project idea, finding of 2 data sources (Bumble Bee Watch + Daymet), project motivation, README.md writeup, project defense slides formation
+
 Anisha Sawhney: did the initial data cleaning before the proposal and helped put together the main analysis notebook. Did the question 2 analysis: the map showing warming over time, each species' thermal niche and response, the permutation test and the robustness checks. As part of that, I revised the approach in response to the proposal feedback, mainly so that species were no longer selected by using the outcome being measured. Wrote get_data.ipynb to download the archived dataset, and added requirements.txt.
+
 Alicja Wolinska:
 
 ## Data sources
