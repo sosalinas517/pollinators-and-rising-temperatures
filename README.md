@@ -50,7 +50,7 @@ jupyter nbconvert --to html bumblebee_heat_analysis.ipynb      # refresh the ren
 
 We all worked collaboratively on all four deliverables of the project, though the work was overall divided as explained below.
 
-Sara Salinas:
+Sara Salinas: Created repository, background knowledge on biodiversity and bees, latitude x month heatmap and line chart
 
 Jessica Strickland: original project idea, finding of 2 data sources (Bumble Bee Watch + Daymet), project motivation, README.md writeup, project defense slides formation
 
