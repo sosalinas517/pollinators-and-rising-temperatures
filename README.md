@@ -48,7 +48,7 @@ Run each notebook from the repository folder, top to bottom, in this order:
 ## Contribution Statement:
 
 (ADD AS NEEDED)
-Sara Salinas:
+Sara Salinas: Created repository, 
 Jessica Strickland:
 Anisha Sawhney:
 Alicja Wolinska:
