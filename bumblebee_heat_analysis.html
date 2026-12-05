@@ -7908,7 +7908,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td><strong>"Cherry pick only the species that exhibit the hypothesized pattern"</strong></td>
-<td>Keeping only the coolest and warmest thirds removes the middle third of species, meaning that perhaps we are pre-deciding what we think will be interesting to analyze.</td>
+<td>Keeping only the coolest and warmest thirds removes the middle third of species, meaning that perhaps we are pre-deciding what we think will be interesting to analyse.</td>
 <td>Every species with enough data is shown, such that we are only filtering on sample size.</td>
 </tr>
 <tr>
@@ -7975,11 +7975,11 @@ a.anchor-link {
 <span class="c1"># choices</span>
 <span class="n">CELL_DEG</span>    <span class="o">=</span> <span class="mf">1.0</span>                 <span class="c1"># grid square size is 1 degree</span>
 <span class="n">MIN_OBS</span>     <span class="o">=</span> <span class="mi">30</span>                  <span class="c1"># minimum number of sightings for a square to be used</span>
-<span class="n">RAREFY_N</span>    <span class="o">=</span> <span class="mi">30</span>                  <span class="c1"># number of sightings use to compare squares fairly when counting species</span>
+<span class="n">RAREFY_N</span>    <span class="o">=</span> <span class="mi">30</span>                  <span class="c1"># number of sightings used to compare squares fairly when counting species</span>
 <span class="c1"># "if every square had only rarefy_n sightings, how many species would we expect to see (using Hurlbert's formula)"</span>
 <span class="n">CLIM_YEARS</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">2025</span><span class="p">))</span>
 <span class="n">EARLY</span><span class="p">,</span> <span class="n">LATE</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2014</span><span class="p">,</span> <span class="mi">2019</span><span class="p">),</span> <span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">2024</span><span class="p">)</span>
-<span class="n">MIN_SQUARES</span> <span class="o">=</span> <span class="mi">10</span>                  <span class="c1"># a species needs to be see in &gt;= this many squares to be used</span>
+<span class="n">MIN_SQUARES</span> <span class="o">=</span> <span class="mi">10</span>                  <span class="c1"># a species needs to be seen in &gt;= this many squares to be used</span>
 <span class="n">N_BOOT</span><span class="p">,</span> <span class="n">N_PERM</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">1000</span>       <span class="c1"># bootstrap / permutation draws</span>
 <span class="n">SEED</span>        <span class="o">=</span> <span class="mi">23700</span>
 <span class="n">EAST_WEST_LON</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span>              <span class="c1"># the Great Plains dry line to divide 'East' and 'West' counts</span>
@@ -8837,7 +8837,7 @@ A raw count in one square or state changing between the periods mostly reflects 
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-Grid-squares-and-climate">4. Grid squares and climate<a class="anchor-link" href="#4.-Grid-squares-and-climate">¶</a></h2><p>We divide North America into 1° latitude × longitude grid squares (around 110 × 80 km) and assign each observation to the square it is in. For each square with at least 30 sightings (367 squares), we request daily Daymet weather for 2010–2024 at the median location of its observations (since the Daymet data is more granular than 1° squares). From this, we calculate each square's average June–August (summer) daily high for every year, and its long-term average across all years. We also calculate each square's warming: its average summer high in 2020–2024 minus its average in 2014–2019 (section 6).</p>
-<p>We use 1º squares because we need squares large enough to hold ≥30 sightings in each period but small enough that one temperature describes them. At 1° (~110 × 80 km), 112 squares meet the both-period bar. Half-degree squares cut that number sharply, and 2° squares would mix mountain tops with valleys.</p>
+<p>We use 1° squares because we need squares large enough to hold ≥30 sightings in each period but small enough that one temperature describes them. At 1° (~110 × 80 km), 112 squares meet the both-period bar. Half-degree squares cut that number sharply, and 2° squares would mix mountain tops with valleys.</p>
 <p>We use one temperature variable: for each square and year, the average daily <strong>maximum</strong> over June 1 – August 31 (<code>yday</code> 152–243). This is because bumble bees are only active for part of the year. A queen starts a colony in spring, it grows through summer, and it dies in fall. Only new queens survive the winter, buried in soil. The sightings show this directly (table below): about three-quarters are from June–August and almost none from November–March.</p>
 <p>We decided to focus on temperature differences, as in our initial exploration, other weather factors like precipitation did not seem to have a consistent relationship with diversity. Also, if we had tested many different climate variables (such as yearly mean, winter low, number of hot days, rainfall) and then reported whichever gave the strongest result, this would be an unfair result. Fixing one variable before looking at the results avoids this.</p>
 <p>Daymet (NASA), Version 4, supplies daily weather data for locations on a 1 km grid covering North America. Key variables include the temperature minimum and maximum in degrees Celsius for a day, with one point per grid square, every day. We call its single-pixel API once per square at the median location of that square's sightings. This is to make sure the climate we are recording is from where the bees were actually recorded, rather than, for example, the geometric centre of the square that could be a lake or mountain.</p>
@@ -10539,16 +10539,6 @@ Therefore, the per-species results are not an artifact of hot places warming mor
 <li>Soroye, P., Newbold, T. &amp; Kerr, J. (2020). Climate change contributes to widespread declines among bumble bees across continents. <em>Science</em> 367, 685–688.</li>
 <li>Natural Earth (admin-1 states and provinces, 1:50m) for map outlines.</li>
 </ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=370b0073">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 </div>
 </div>
 </div>
