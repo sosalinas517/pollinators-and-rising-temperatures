@@ -56,7 +56,7 @@ Jessica Strickland: original project idea, finding of 2 data sources (Bumble Bee
 
 Anisha Sawhney: did the initial data cleaning before the proposal and helped put together the main analysis notebook. Did the question 2 analysis: the map showing warming over time, each species' thermal niche and response, the permutation test and the robustness checks. As part of that, I revised the approach in response to the proposal feedback, mainly so that species were no longer selected by using the outcome being measured. Wrote get_data.ipynb to download the archived dataset, and added requirements.txt.
 
-Alicja Wolinska:
+Alicja Wolinska: Worked on Question 1 (do hotter summers have fewer bumble bee species?), built the map pair of typical summer temperature and species per 1° square, compared raw species counts with rarefied richness (species per 30 sightings) and checked if accounting for volunteer counts give the same conclusion, including quartile tables by temperature. Analyzed volunteer effort, using sightings as a proxy, maps of sightings by square for 2014–2019 and 2020–2024 on the same scale, bar charts by year for the USA vs Canada, and bar charts by state/province for the two periods, to see how sightings changed across space and time and whether sampling could affect the results.
 
 ## Data sources
 
