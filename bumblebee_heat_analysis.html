@@ -7818,7 +7818,7 @@ a.anchor-link {
 <p><strong>Findings.</strong></p>
 <ul>
 <li>Addressing question 1 and comparing locations, we find that hotter squares have fewer species (Spearman ρ ≈ −0.65 in the East, −0.40 in the West).</li>
-<li>Addressing question 2 and comparing time periods, we cannot conclude there is a clear effect. For most species, the change in their share of sightings in a square is unrelated to how much that square warmed. Across types of species there is a weak pattern in the expected direction (cool-climate species did decline slightly more in squares that warmed more), but random shuffles of the data produce a pattern that strong only 24–30% of the time, so it may be chance.</li>
+<li>Addressing question 2 and comparing time periods, we cannot conclude there is a clear effect. For most species, the change in their share of sightings in a square is unrelated to how much that square warmed. Across types of species there is a weak pattern in the expected direction (cool-climate species did decline slightly more in squares that warmed more), but random shuffles of the data produce a pattern that strong 24–30% of the time, so it may be chance.</li>
 <li>However, comparing such short periods mostly captures differences in weather, and we also see that volunteer data are noisy. So "we could not detect an effect" cannot be extrapolated to "there is no effect".</li>
 </ul>
 <h3 id="Key-terms">Key terms<a class="anchor-link" href="#Key-terms">¶</a></h3><table>
@@ -8055,10 +8055,12 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="3.2-Cleaning">3.2 Cleaning<a class="anchor-link" href="#3.2-Cleaning">¶</a></h3><p>To clean the data, we take every record with its species, location coordinates and a date (median location error is 25 m). We removed repeat records of the same species at the same coordinates on the same day (which are 48% of records), treating them as repeated photos of one sighting. After cleaning, we are left with 67,082 data points, 74% of which are in the USA and 26% in Canada.</p>
 <ul>
-<li><strong>Species, coordinates and a full date are required.</strong></li>
+<li><strong>Recorded as present, identified to species, with coordinates and a full date.</strong></li>
+<li><strong>Coordinate uncertainty ≤ 1 km.</strong> The 5,132 records that give no uncertainty are kept.</li>
 <li><strong>Year ≥ 1980</strong>, the start of Daymet coverage.</li>
 <li><strong>Exact duplicates (same species, same coordinates, same day) are dropped.</strong></li>
 </ul>
+<p>The first five steps in the table below remove no records, because every Bumble Bee Watch record already meets them. We keep them as checks. Only the year filter (22 records) and the duplicate filter (61,260 records) remove any.</p>
 </div>
 </div>
 </div>
@@ -10292,7 +10294,7 @@ Species whose 95% interval excludes zero: 4 of 34 (about 1.7 expected by chance 
 <p>If no species truly responded, about 5% of the 34 intervals, around 1.7, would exclude zero by chance alone. We see 4 exclude zero. So these are worth checking with better data, but perhaps not strong enough to claim as findings.</p>
 </li>
 </ul>
-<p><strong>What it does not show.</strong> The responses are correlations in observational volunteer data. Places that warmed more also differ in other ways (they are hotter to begin with, and the East warmed more than the West). Volunteer behaviour may have changed differently in different places. And shares are linked: if one species' share rises in a square, others' must fall. None of our analysis supports a causal claim.</p>
+<p><strong>What it does not show.</strong> The responses are correlations in observational volunteer data. Places that warmed more also differ in other ways (they are hotter to begin with, and the East warmed more than the West). Volunteer behaviour may have changed differently in different places. And shares are linked: if one species' share rises in a square, others' must fall. None of our analysis supports a causal claim. Neighbouring squares share weather and volunteers, so they are not independent, and warming is clustered on the map (Figure 2). The permutation test and the bootstrap treat squares as independent, so, as in section 5, the p-values and intervals are too optimistic. This only makes the across-species pattern harder to tell from chance, and the 4 species that stand out would be weaker.</p>
 <p><em>Design note.</em> This is a <strong>dot-and-interval (forest) plot</strong>, a good way to show many estimates with their uncertainty. The estimate is a dot, the 95% interval is a line, and the <strong>zero line</strong> is a reference the reader can compare against. Rows are <strong>ordered by niche</strong> rather than alphabetically, so the hypothesis can be checked visually: if it held, rows near the top would be more left of zero and rows near the bottom on or right of it. Because the across-species test uses ranks, equal row spacing matches the test exactly. Both panels share the x-axis and row height so East and West can be compared directly. <strong>Filled vs hollow</strong> dots mark whether the interval excludes zero. Showing every species avoids cherry-picking.</p>
 </div>
 </div>
@@ -10463,7 +10465,7 @@ West: across-species trend +0.28 (p = 0.30)  -&gt;  +0.43 (p = 0.09) with residu
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Result:</em> each species' response hardly changes (the two versions correlate at 0.96). The across-species trend stays positive in both regions: weaker in the East (p = 0.39), stronger in the West (p = 0.09).
+<p><em>Result:</em> each species' response hardly changes (the two versions correlate at 0.96). The across-species trend stays positive in both regions: weaker in the East (p = 0.39), stronger in the West (p = 0.09, though this p-value is too optimistic for the reason given in section 9).
 Therefore, the per-species results are not an artifact of hot places warming more.</p>
 <p><strong>Overall:</strong> neither check changes the conclusion. Under both alternatives, most species show no clear response, and the across-species pattern stays weak and in the expected direction.</p>
 </div>
@@ -10494,6 +10496,7 @@ Therefore, the per-species results are not an artifact of hot places warming mor
 <li><em>Short window</em>: as our proposal warned, "10 years of data and only &lt;1 °C of warming may be too little to detect range shifts against the noise in volunteer data, so our results may not be statistically significant either way." That is what happened. Two 5–6-year means mostly reflect weather, not climate trend.</li>
 <li><em>Scale</em>: 1° squares average over elevation, which matters most in the mountainous West.</li>
 <li><em>Compositional shares</em>: one species' gain is mechanically others' loss within a square.</li>
+<li><em>Neighbouring squares</em> are not independent (section 9), so our p-values and intervals are too optimistic.</li>
 </ul>
 </div>
 </div>
